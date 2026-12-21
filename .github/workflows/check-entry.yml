@@ -1,0 +1,28 @@
+# Runs on every pull request that adds or changes an entry. A person still reviews and merges by hand.
+name: Check entry
+on:
+  pull_request:
+    paths: ['entries/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Only entries/ may change
+        run: |
+          git diff --name-only origin/${{ github.base_ref }}...HEAD > changed.txt
+          cat changed.txt
+          if grep -v '^entries/nc-[0-9a-f]\{12\}\.json$' changed.txt; then echo "::error::A pull request may only add files named entries/nc-<12 hex>.json"; exit 1; fi
+      - name: Validate and look for the id on the author's page
+        run: |
+          status=0
+          for f in $(cat changed.txt); do
+            echo "== $f" | tee -a "$GITHUB_STEP_SUMMARY"
+            # the base branch's copy of the tool, so a pull request cannot change how it is checked
+            git show origin/${{ github.base_ref }}:tools/nocap.py > /tmp/nocap.py
+            python3 /tmp/nocap.py check "$f" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || status=1
+          done
+          exit $status

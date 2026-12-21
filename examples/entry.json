@@ -1,0 +1,18 @@
+{
+  "nocap": "0.1",
+  "id": "nc-8fbab5494ad0",
+  "author": "Jane Doe",
+  "work": {
+    "title": "Where inflation goes next (example)",
+    "url": "https://example.com/where-inflation-goes-next"
+  },
+  "predictions": [
+    {
+      "prediction": "US CPI-U inflation, December 2027 over December 2026, is below 3%.",
+      "check_date": "2028-01-15",
+      "source": "BLS CPI-U, first release",
+      "confidence": 0.7
+    }
+  ],
+  "filed": "2026-12-21"
+}
