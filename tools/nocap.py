@@ -75,10 +75,12 @@ def main(a):
     if cmd == 'new':
         e.setdefault('filed', datetime.date.today().isoformat())
         e = {'nocap': '0.1', 'id': None, **{k: v for k, v in e.items() if k not in ('nocap', 'id')}}
-        bad = [p for p in problems({**e, 'id': 'x'}) if '"id"' not in p]
+        draft = not str((e.get('work') or {}).get('url', ''))
+        bad = [p for p in problems({**e, 'id': 'x'}) if '"id"' not in p and not (draft and '"work.url"' in p)]
         if bad: print('Fix first:\n- ' + '\n- '.join(bad)); return 1
         e['id'] = entry_id(e); path.write_text(json.dumps(e, ensure_ascii=False, indent=2) + '\n'); cmd = 'box'
         print('id:', e['id'], '\n')
+        if draft: print('Draft: add "work.url" once the piece is published, then run check before filing.\n')
     if cmd == 'box':
         t, h, m = box(e); print('Plain text:\n' + t + '\n\nHTML:\n' + h + '\n\nMarkdown:\n' + m); return 0
     if cmd == 'check':
