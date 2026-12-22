@@ -1,0 +1,18 @@
+{
+  "nocap": "0.1",
+  "id": "nc-29b6920dd322",
+  "author": "Sam Patterson",
+  "work": {
+    "title": "NO-CAP: Reducing Claim Debt",
+    "url": "https://nocap.page/paper/"
+  },
+  "predictions": [
+    {
+      "prediction": "In OpenAlex, the share of works of type \"article\" with an \"independent researcher\" affiliation, excluding Zenodo, is at least twice as high for publication year 2028 as for 2026, with both years queried on the same day.",
+      "check_date": "2029-03-31",
+      "source": "OpenAlex API: works with type:article, excluding source S4306400562 (Zenodo), counted with and without raw_affiliation_strings.search:\"independent researcher\"",
+      "confidence": 0.8
+    }
+  ],
+  "filed": "2026-12-21"
+}
