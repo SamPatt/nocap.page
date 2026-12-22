@@ -20,7 +20,7 @@ You are helping **the author**. They own every word that gets filed. Your job is
 ## Steps
 
 ### 1. Read the piece
-Get the link or file from the author. Read the whole thing.
+Get the piece from the author: a link if it is published, or a file path (or pasted text) if they are still writing it. Read the whole thing. A draft is fine; predictions are often sharpest while the argument is still being written.
 
 ### 2. Draft one to three predictions
 Look for statements about the future that could turn out true or false. For each, write:
@@ -45,7 +45,7 @@ Prediction 1
 
 Point out anything you had to decide, such as which index or which date. Keep going until the author approves each one or drops it. Also confirm:
 - the author's name as it should appear
-- the piece's title and its public https link (if it is not published yet, the link it will have)
+- the piece's title and its public https link. If it is not published yet, leave the link out for now; it is added before filing.
 
 ### 4. Make the entry
 Write `entry.json`:
@@ -68,7 +68,7 @@ curl -sO https://nocap.page/tools/nocap.py
 python3 nocap.py new entry.json
 ```
 
-This adds `"nocap": "0.1"`, today's `"filed"` date and the `"id"`. The id is a hash of the author's name and the predictions, so the box in the post proves exactly these predictions were filed by whoever controls the post. If you cannot run Python, compute the id like this: SHA-256 of the UTF-8 JSON `{"author":…,"predictions":[…]}` with sorted keys and no spaces, take the first 12 hex characters, and prefix `nc-`.
+If the piece is still a draft, leave `"url"` out of `work`; the tool still makes the id and box. This adds `"nocap": "0.1"`, today's `"filed"` date and the `"id"`. The id is a hash of the author's name and the predictions, so the box in the post proves exactly these predictions were filed by whoever controls the post. If you cannot run Python, compute the id like this: SHA-256 of the UTF-8 JSON `{"author":…,"predictions":[…]}` with sorted keys and no spaces, take the first 12 hex characters, and prefix `nc-`.
 
 ### 5. The author adds the box to the piece
 The tool prints three versions. Give the author the one that suits their platform:
@@ -76,10 +76,12 @@ The tool prints three versions. Give the author the one that suits their platfor
 - **HTML**: for sites that accept HTML.
 - **Markdown**: for blogs and GitHub.
 
-The id (`nc-…`) must appear on the page; the reviewer checks for it. The author can put the box at the end of the piece. Wait until they say it is live.
+The id (`nc-…`) must appear on the published page; the reviewer checks for it. The author can put the box at the end of the piece. If the piece is a draft, the box goes into the draft now. Tell the author not to change the approved wording afterwards: any change to a prediction changes the id, and the entry would have to be made again.
+
+If the piece is not published yet, stop here. Tell the author to come back with the live link once it is out (they can paste the same prompt with the link and `entry.json`). Do not file before then.
 
 ### 6. File the entry
-Rename the file to `<id>.json` (for example `nc-3f9a2c7b1e04.json`) and propose it to the registry at https://github.com/SamPatt/nocap.page, in the `entries/` folder.
+Only once the piece is live. If `work.url` is missing, add the live https link now (this does not change the id), then run `python3 nocap.py check entry.json` to confirm the id is on the page. Rename the file to `<id>.json` (for example `nc-3f9a2c7b1e04.json`) and propose it to the registry at https://github.com/SamPatt/nocap.page, in the `entries/` folder.
 
 With the GitHub CLI (`gh`) signed in as the author:
 ```

@@ -8,7 +8,7 @@ NO-CAP is a voluntary standard. An author adds falsifiable predictions, each wit
 
 Paste this into your AI agent:
 
-> Read https://nocap.page/skill/SKILL.md and follow it to help me add NO-CAP predictions to my piece: [link]
+> Read https://nocap.page/skill/SKILL.md and follow it to help me add NO-CAP predictions to my piece: [link or file path]
 
 The agent drafts predictions from what the piece already says, agrees the wording with you, and gives you a short box to add to the piece. It then opens a pull request here. The steps are in [skill/SKILL.md](skill/SKILL.md).
 

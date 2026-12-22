@@ -374,7 +374,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
  </div>
  <div class="ay">
   <div>
-   <div class="ay-p"><small>Paste into your agent</small><code id="ay-prompt">Read https://nocap.page/skill/SKILL.md and follow it to help me add NO-CAP predictions to my piece: [link to your piece]</code><button class="btn" id="ay-copy">Copy</button> <span class="rid" id="ay-copied"></span></div>
+   <div class="ay-p"><small>Paste into your agent</small><code id="ay-prompt">Read https://nocap.page/skill/SKILL.md and follow it to help me add NO-CAP predictions to my piece: [link or file path]</code><button class="btn" id="ay-copy">Copy</button> <span class="rid" id="ay-copied"></span></div>
    <ol class="ay-steps"><li>Your agent drafts one to three falsifiable predictions, each with a check date and a data source.</li><li>You edit them until they say what you mean, then approve.</li><li>You add a small box to your piece. It carries the entry’s ID, which shows the entry is really yours.</li><li>After a quick review, the entry goes on the ledger.</li></ol>
   </div>
   <div class="ay-b"><small>The box, as it appears in your piece</small>
@@ -404,7 +404,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
 <script>
 {
 // Set this when the paper has a public home. Until then the paper card says the draft is in progress.
-const PAPER_URL = '';
+const PAPER_URL = '/paper/';
 const R = [
  {id:'BRK-2020-03-25-a', inst:'Brookings', claimant:'Louise Sheiner and David Wessel', title:'Where is the US government getting all the money it’s spending in the coronavirus crisis?', date:'2020-03-25', url:'https://www.brookings.edu/articles/where-is-the-u-s-government-getting-all-the-money-its-spending-in-the-coronavirus-crisis/', version:'Current page only; no near-publication capture verified',
   quote:'Even if interest rates rise in response to the huge increase in borrowing by governments around the world (though this is by no means certain), rates are likely to remain quite low by historic standards.',
@@ -488,9 +488,9 @@ const $ = id => document.getElementById(id);
 let sel = 'PIIE-2021-04-a', tab = 'card', q = '';
 try { const h = location.hash.slice(1); if (R.some(r => r.id === h)) sel = h; } catch(e) {}
 
-const PT = 'Reducing Claim Debt';
+const PT = 'NO-CAP: Reducing Claim Debt';
 $('lg-paper').innerHTML = PAPER_URL
-  ? `<a class="lg-paper" href="${esc(PAPER_URL)}" target="_blank" rel="noopener"><small>The paper · draft</small><b>${PT}</b><span>Sam Patterson</span><em>Read the draft →</em></a>`
+  ? `<a class="lg-paper" href="${esc(PAPER_URL)}" target="_blank" rel="noopener"><small>The paper</small><b>${PT}</b><span>Sam Patterson</span><em>Read the paper →</em></a>`
   : `<div class="lg-paper" role="note"><small>The paper · draft in progress</small><b>${PT}</b><span>Sam Patterson</span><em>Link coming soon</em></div>`;
 $('lg-paper-foot').innerHTML = PAPER_URL ? `<a href="${esc(PAPER_URL)}" target="_blank" rel="noopener"><i>${PT}</i></a>` : `<i>${PT}</i> (draft in progress)`;
 

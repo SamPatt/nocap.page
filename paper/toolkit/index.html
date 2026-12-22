@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NO-CAP toolkit</title><link rel="canonical" href="https://nocap.page/paper/toolkit/">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--soft:light-dark(#4b5260,#a9b0bd);--rule:light-dark(#d9dde3,#2a303a);--panel:light-dark(#f3f6f9,#161b22);--pru:light-dark(#0b4f8a,#6fa8dc);--hi:light-dark(#fff6d6,#2b2714);--ok:light-dark(#1d7a4c,#5fc890);--warn:light-dark(#985800,#e3b55b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Literata,Georgia,serif}
+.bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);font:14px/1.3 Inter,system-ui,sans-serif}
+.bar b{font-weight:600;margin-right:auto}
+.st{color:var(--soft)}.st.dirty{color:var(--warn);font-weight:600}.st.ok{color:var(--ok)}
+.btn{all:unset;cursor:pointer;border:1px solid var(--rule);border-radius:999px;padding:7px 14px;font:500 14px Inter,sans-serif;white-space:nowrap}
+.btn:hover{background:var(--panel)}.btn:focus-visible{outline:3px solid var(--pru);outline-offset:2px}
+.btn.pri{background:var(--pru);color:var(--bg);border-color:var(--pru)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled,.btn[disabled]{opacity:.45;cursor:default}
+.btn[hidden]{display:none}
+.hint{font:13px Inter,sans-serif;color:var(--soft);max-width:720px;margin:14px auto 0;padding:0 20px}
+article{max-width:720px;margin:0 auto;padding:28px 20px 120px}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,58px);margin:.3em 0 .1em}
+h2{font-size:28px;margin:1.6em 0 .4em}
+h3{font-size:21px;margin:1.3em 0 .3em}
+article>.blk:first-child h1{margin-top:0}
+article>.blk:nth-child(2) h2{font-weight:400;font-size:22px;color:var(--soft);margin-top:0;letter-spacing:0}
+p{margin:.7em 0}
+a{color:var(--pru)}
+.rel{text-decoration:underline dotted;color:var(--pru)}
+code{font:.82em 'JetBrains Mono',ui-monospace,monospace;background:var(--panel);padding:.1em .3em;border-radius:4px}
+pre{background:var(--panel);border-radius:8px;padding:14px 16px;overflow:auto;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0;font-size:inherit}
+table{border-collapse:collapse;width:100%;font:15px/1.45 Inter,sans-serif;margin:1em 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+ul,ol{padding-left:1.3em}li{margin:.3em 0}
+.blk{position:relative;border-radius:6px}
+.editing .blk{cursor:text;transition:background .15s,box-shadow .15s}
+.editing .blk:hover{background:var(--hi);box-shadow:0 0 0 6px var(--hi)}
+.blk.changed::before{content:'';position:absolute;left:-14px;top:.4em;bottom:.4em;width:3px;border-radius:2px;background:var(--warn)}
+.ed{margin:.6em 0;border:2px solid var(--pru);border-radius:8px;overflow:hidden;background:var(--bg)}
+.ed textarea{all:unset;display:block;box-sizing:border-box;width:100%;min-height:80px;padding:12px 14px;font:14.5px/1.6 'JetBrains Mono',ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ed .row{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:8px 10px;border-top:1px solid var(--rule);background:var(--panel);font:13px Inter,sans-serif;color:var(--soft)}
+.ed .row span{margin-right:auto}
+.add{display:none}
+.editing .add{display:block;all:unset;cursor:pointer;display:block;text-align:center;font:13px Inter,sans-serif;color:var(--soft);border:1px dashed var(--rule);border-radius:6px;padding:2px;margin:.1em 0;opacity:0;transition:opacity .15s}
+.editing .add:hover,.editing .add:focus-visible{opacity:1}
+@media(max-width:600px){body{font-size:17px}.bar b{width:100%}}
+
+article>h1:first-child{margin-top:0}article>h1+h2{font-weight:400;font-size:22px;color:var(--soft);margin-top:0;letter-spacing:0}
+.nc{border:1px solid var(--rule);border-left:4px solid var(--pru);border-radius:6px;padding:10px 14px;font:15px/1.45 Inter,system-ui,sans-serif;margin-top:2.5em}
+nav{max-width:720px;margin:0 auto;padding:22px 20px 0;font:14px Inter,sans-serif;display:flex;gap:18px;flex-wrap:wrap}
+.tw{overflow-x:auto}</style></head><body><nav><a href="/">nocap.page</a><a href="/paper/">Paper</a><a href="/paper/toolkit/">Toolkit</a><a href="/paper/evidence/">Evidence</a></nav>
+<article><h1>NO-CAP toolkit</h1>
+<p>Standard 0.1 · Draft</p>
+<p>Companion to <a href="/paper/">Reducing Claim Debt</a>. This toolkit is for people who want to use NO-CAP: authors adding predictions to their own work, people checking those predictions, and anyone hosting a registry. Everything here works with ordinary documents and a GitHub account. The reference implementation is <a href="https://nocap.page">nocap.page</a>, and its code is in the public repository <a href="https://github.com/SamPatt/nocap.page">SamPatt/nocap.page</a>.</p>
+<h2>1. What NO-CAP asks</h2>
+<p>Alongside a piece of work you have already written, state a few falsifiable predictions, each with a date to check it and a source the answer will come from. Put them on a public ledger, and put a short proof in the original piece. You do not need to change how you write or argue, and a piece with nothing checkable in it simply has nothing to file.</p>
+<p>A miss counts as good practice too. The ledger records that you put your reasoning where it can be checked.</p>
+<h2>2. Filing your own predictions</h2>
+<h3>The quick way</h3>
+<p>Paste this into your AI agent:</p>
+<blockquote>
+<p>Read https://nocap.page/skill/SKILL.md and follow it to help me add NO-CAP predictions to my piece: [link or file path]</p>
+</blockquote>
+<p>Give it a link if the piece is published, or the file you are writing in if it is still a draft. The agent reads the piece, drafts one to three predictions from what it already says, and goes through them with you. It files nothing until you approve the wording. It then gives you the proof box to add to your piece. Once the piece is live, it opens the filing on GitHub.</p>
+<h3>The entry</h3>
+<p>An entry is a small JSON file:</p>
+<pre><code class="language-json">{
+  &quot;nocap&quot;: &quot;0.1&quot;,
+  &quot;id&quot;: &quot;nc-8fbab5494ad0&quot;,
+  &quot;author&quot;: &quot;Jane Doe&quot;,
+  &quot;work&quot;: {
+    &quot;title&quot;: &quot;Where inflation goes next (example)&quot;,
+    &quot;url&quot;: &quot;https://example.com/where-inflation-goes-next&quot;
+  },
+  &quot;predictions&quot;: [
+    {
+      &quot;prediction&quot;: &quot;US CPI-U inflation, December 2027 over December 2026, is below 3%.&quot;,
+      &quot;check_date&quot;: &quot;2028-01-15&quot;,
+      &quot;source&quot;: &quot;BLS CPI-U, first release&quot;,
+      &quot;confidence&quot;: 0.7
+    }
+  ],
+  &quot;filed&quot;: &quot;2026-12-21&quot;
+}
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>author</code></td>
+<td>Your name as readers know it.</td>
+</tr>
+<tr>
+<td><code>work.title</code>, <code>work.url</code></td>
+<td>The piece the predictions come from, with its public https link.</td>
+</tr>
+<tr>
+<td><code>predictions</code></td>
+<td>One to three predictions, each with the four fields below.</td>
+</tr>
+<tr>
+<td><code>prediction</code></td>
+<td>One sentence a stranger could check without asking you anything.</td>
+</tr>
+<tr>
+<td><code>check_date</code></td>
+<td>When the answer will be known (YYYY-MM-DD), usually just after the data is released.</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>Where the answer will come from.</td>
+</tr>
+<tr>
+<td><code>confidence</code></td>
+<td>Optional. A number between 0 and 1, only if you want to give one.</td>
+</tr>
+<tr>
+<td><code>filed</code></td>
+<td>The date you filed it.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>A hash of <code>author</code> and <code>predictions</code>, filled in by the entry tool.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Writing a prediction that can be checked</h3>
+<p>A checkable prediction names what is measured, where, over what period, the threshold, and where the answer comes from.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Too vague</th>
+<th>Checkable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inflation will cool next year.</td>
+<td>US CPI-U inflation, December 2027 over December 2026, is below 3%. Source: BLS CPI-U, first release.</td>
+</tr>
+<tr>
+<td>A recession is likely soon.</td>
+<td>The NBER dates the start of a US recession between July 2027 and June 2028. Source: NBER Business Cycle Dating Committee announcements.</td>
+</tr>
+<tr>
+<td>Unemployment will stay low.</td>
+<td>The US unemployment rate for October 2027 is 4.5% or lower. Source: BLS Employment Situation, first release.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some habits help:</p>
+<ul>
+<li>Say which release counts. Economic data is revised, and "first release" or "as published on the check date" avoids an argument later.</li>
+<li>Keep strict and inclusive bounds straight. "Below 3%" and "3% or below" differ when the answer is exactly 3.0%.</li>
+<li>Give a range if you are hedging. "Between 2.4% and 3.0%, 70% confidence" turns "big error bands" into something checkable.</li>
+<li>Leave confidence out rather than guess. If your piece says "likely", you can choose a number or leave the field empty. Nobody else should choose it for you.</li>
+<li>File the predictions your argument rests on, not the easiest ones to get right.</li>
+</ul>
+<h3>The proof box</h3>
+<p>The ID does not depend on the link, so you can add the box while still drafting and file once the piece is published. Don't change a prediction's wording after adding the box; that changes the ID.</p>
+<p>The <code>id</code> is <code>nc-</code> followed by the first 12 hex characters of the SHA-256 of <code>{"author": …, "predictions": […]}</code>, written as compact JSON with sorted keys. Put the box with the ID in your original piece. It shows that whoever controls the piece filed exactly these predictions, and changing any prediction changes the ID.</p>
+<p>Plain text works anywhere, including Substack, Medium and social posts:</p>
+<pre><code class="language-text">NO-CAP: this piece makes 1 falsifiable prediction, filed to be checked. https://nocap.page/#nc-8fbab5494ad0 (nc-8fbab5494ad0)
+</code></pre>
+<p>HTML, for sites that accept it:</p>
+<pre><code class="language-html">&lt;p style=&quot;border:1px solid #c9d2dd;border-left:4px solid #0b5cad;border-radius:6px;padding:10px 14px;font:15px/1.45 system-ui,sans-serif&quot;&gt;&lt;b&gt;NO-CAP&lt;/b&gt; · This piece makes 1 falsifiable prediction, filed to be checked. &lt;a href=&quot;https://nocap.page/#nc-8fbab5494ad0&quot;&gt;See the entry&lt;/a&gt; &lt;code&gt;nc-8fbab5494ad0&lt;/code&gt;&lt;/p&gt;
+</code></pre>
+<p>Markdown, for blogs and GitHub:</p>
+<pre><code class="language-markdown">**NO-CAP** · This piece makes 1 falsifiable prediction, filed to be checked. [See the entry](https://nocap.page/#nc-8fbab5494ad0) `nc-8fbab5494ad0`
+</code></pre>
+<h3>Filing by hand</h3>
+<p>The entry tool needs only Python:</p>
+<pre><code class="language-sh">curl -sO https://nocap.page/tools/nocap.py
+python3 nocap.py new entry.json     # fills in the id and filed date, prints the boxes (work.url can wait until the piece is live)
+python3 nocap.py box entry.json     # prints the boxes again
+python3 nocap.py check entry.json   # validates, and looks for the id on your page
+</code></pre>
+<p>Rename the file to <code>&lt;id&gt;.json</code> and add it to the <code>entries/</code> folder of the registry with a pull request. Without GitHub's command-line tool, open <code>https://github.com/SamPatt/nocap.page/new/main/entries?filename=&lt;id&gt;.json</code>, paste the JSON, and GitHub will offer to open the pull request. A person reviews each entry before it appears on the site.</p>
+<h3>Corrections</h3>
+<p>Entries are not edited after they are accepted. To correct one, file a new entry and say in your piece which ID it replaces. Both stay on the record, so readers can see what changed.</p>
+<h2>3. Checking a prediction</h2>
+<p>On or after a check date, anyone can check a prediction against its stated source. Because the author named the measure, threshold and source, a check is usually a lookup and a comparison. An AI can do the lookup; a person should read the result and put their name to it.</p>
+<p>Rules for a fair check:</p>
+<ul>
+<li>Use the source and release the entry names. If it does not say which release, report each plausible one separately rather than choosing.</li>
+<li>Quote the value, its release date, and where you found it.</li>
+<li>Report "held", "missed" or "unclear". Use "unclear" when the data is unavailable or the prediction turns out to be ambiguous, and say why.</li>
+<li>Check the prediction only, not the author's reasoning.</li>
+<li>If another checker disagrees, both checks stay on the record.</li>
+</ul>
+<p>nocap.page does not store checks yet. The proposed check record is:</p>
+<pre><code class="language-json">{
+  &quot;nocap_check&quot;: &quot;0.1&quot;,
+  &quot;entry&quot;: &quot;nc-8fbab5494ad0&quot;,
+  &quot;prediction&quot;: 1,
+  &quot;checked&quot;: &quot;2028-01-20&quot;,
+  &quot;checker&quot;: &quot;Your name&quot;,
+  &quot;data&quot;: &quot;BLS CPI-U, December 2027 data, released 2028-01-13&quot;,
+  &quot;value&quot;: &quot;2.7%&quot;,
+  &quot;result&quot;: &quot;held&quot;,
+  &quot;notes&quot;: &quot;Strict bound; 2.7% is below 3%.&quot;,
+  &quot;ai&quot;: &quot;Model used for the lookup, if any&quot;
+}
+</code></pre>
+<h2>4. Hosting a registry</h2>
+<p>nocap.page is one registry, and there can be any number. To run your own, copy the <a href="https://github.com/SamPatt/nocap.page">repository</a>. You get the site, the <code>entries/</code> folder, the entry tool, and two GitHub workflows: one validates each new entry and looks for its ID on the author's page, the other republishes the site when an entry is merged. Turn on GitHub Pages with GitHub Actions as the source.</p>
+<p>Keep the entry format unchanged so entries stay readable everywhere. An entry's ID depends only on its author and predictions, so the same entry can appear in several registries, and anyone can confirm the copies match by recomputing the ID. Publish your review policy: what you accept, how quickly, and what you do with entries whose proof box disappears. If you stop maintaining a registry, say so on the site and leave the last state online.</p>
+<h2>5. Recording someone else's claims</h2>
+<p>Researchers, journalists and AI tools also reconstruct predictions from other people's work. That is legitimate analysis, but the analyst makes choices the author never made, such as which index, which window or which threshold. Those choices must stay visibly the analyst's. A third-party record never becomes the author's commitment; only an author-filed entry with the proof box shows that the author took part.</p>
+<h3>Rules for a faithful record</h3>
+<ol>
+<li>Keep the original words separate from your interpretation and from any check. Revisions get new versions; old ones stay.</li>
+<li>Name who owns every interpretation, added convention and check. Never treat silence or model agreement as the author's approval.</li>
+<li>Mark missing or ambiguous information as such. Do not invent confidence, thresholds, dates or measures to make a record checkable.</li>
+<li>Freeze the interpretation before looking at outcomes, and say if outcomes were already known.</li>
+<li>Tie evidence to its observation period and release. A later number adds a check; it does not replace one.</li>
+<li>Keep unscored cases and the reasons. "Unscored" is not "false".</li>
+</ol>
+<h3>Classification</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Distinctions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statement type</td>
+<td>Observation; forecast; causal assertion; recommendation; value judgment; action commitment; unclear.</td>
+</tr>
+<tr>
+<td>Conditional structure</td>
+<td>Unconditional; conditional forecast; hypothetical scenario; counterfactual; not applicable; unclear.</td>
+</tr>
+<tr>
+<td>Attribution</td>
+<td>The author's own claim, or one the author reports (and whether they endorse it).</td>
+</tr>
+<tr>
+<td>Confidence wording</td>
+<td>The author's own words ("likely", "may"), never converted into a number by someone else.</td>
+</tr>
+<tr>
+<td>Route</td>
+<td>Numerical comparison; qualitative comparison; causal-evidence review; follow-through check; needs clarification.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Split "we should adopt policy X because it will reduce Y" into a recommendation and a separate empirical claim. A stated policy target is not a forecast that it will be met. A quoted prediction belongs to its speaker unless the author clearly endorses it.</p>
+<h3>Template</h3>
+<pre><code class="language-text">Record ID / standard version:
+Filed by: [name], third party, after the fact
+
+A. ASSERTION
+Author or speaker / reporting author, if different:
+Venue (hosting is not endorsement):
+Publication date and its precision:
+Original wording or exact locator:
+Context needed to keep qualifications:
+Source URL / archived copy / version limitations:
+
+B. INTERPRETATION [version; reads assertion version]
+Interpreter / date / human or AI:
+Proposition, in the interpreter's words:
+Statement type / conditional structure / attribution / confidence wording:
+For each of measure, scope, horizon, conditions, confidence:
+  value, and whether explicit | contextual | missing | ambiguous | not applicable
+  any convention added, and who proposed it
+Route, and what is missing before it can be checked:
+Author approval: not sought | pending | approved | rejected
+
+C. CHECK [version; reads interpretation version]
+Checker / date / human or AI:
+Evidence: source, observation period, release:
+Reasoning or calculation:
+Result, with qualifications, or why no result is justified:
+Unresolved objections:
+
+D. MAINTENANCE
+Who keeps the record / next review date or trigger:
+State: draft | awaiting clarification | awaiting data | checked | disputed | superseded | retired
+Event log (append-only):
+</code></pre>
+<h2>6. Checklist before publishing an entry or record</h2>
+<ul>
+<li>Could a stranger check each prediction without asking the author anything?</li>
+<li>Does each prediction name its source and, where data is revised, which release counts?</li>
+<li>Is the proof box in the original piece, with the right ID?</li>
+<li>For third-party records: is every added convention marked as the analyst's, and is author approval shown accurately?</li>
+<li>Does every check name its data release and its checker?</li>
+<li>Is someone responsible for the registry the entry lives in?</li>
+</ul></article></body></html>

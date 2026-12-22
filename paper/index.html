@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NO-CAP: Reducing Claim Debt</title><link rel="canonical" href="https://nocap.page/paper/">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--soft:light-dark(#4b5260,#a9b0bd);--rule:light-dark(#d9dde3,#2a303a);--panel:light-dark(#f3f6f9,#161b22);--pru:light-dark(#0b4f8a,#6fa8dc);--hi:light-dark(#fff6d6,#2b2714);--ok:light-dark(#1d7a4c,#5fc890);--warn:light-dark(#985800,#e3b55b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Literata,Georgia,serif}
+.bar{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px max(4vw,14px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule);font:14px/1.3 Inter,system-ui,sans-serif}
+.bar b{font-weight:600;margin-right:auto}
+.st{color:var(--soft)}.st.dirty{color:var(--warn);font-weight:600}.st.ok{color:var(--ok)}
+.btn{all:unset;cursor:pointer;border:1px solid var(--rule);border-radius:999px;padding:7px 14px;font:500 14px Inter,sans-serif;white-space:nowrap}
+.btn:hover{background:var(--panel)}.btn:focus-visible{outline:3px solid var(--pru);outline-offset:2px}
+.btn.pri{background:var(--pru);color:var(--bg);border-color:var(--pru)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:disabled,.btn[disabled]{opacity:.45;cursor:default}
+.btn[hidden]{display:none}
+.hint{font:13px Inter,sans-serif;color:var(--soft);max-width:720px;margin:14px auto 0;padding:0 20px}
+article{max-width:720px;margin:0 auto;padding:28px 20px 120px}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,58px);margin:.3em 0 .1em}
+h2{font-size:28px;margin:1.6em 0 .4em}
+h3{font-size:21px;margin:1.3em 0 .3em}
+article>.blk:first-child h1{margin-top:0}
+article>.blk:nth-child(2) h2{font-weight:400;font-size:22px;color:var(--soft);margin-top:0;letter-spacing:0}
+p{margin:.7em 0}
+a{color:var(--pru)}
+.rel{text-decoration:underline dotted;color:var(--pru)}
+code{font:.82em 'JetBrains Mono',ui-monospace,monospace;background:var(--panel);padding:.1em .3em;border-radius:4px}
+pre{background:var(--panel);border-radius:8px;padding:14px 16px;overflow:auto;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0;font-size:inherit}
+table{border-collapse:collapse;width:100%;font:15px/1.45 Inter,sans-serif;margin:1em 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+ul,ol{padding-left:1.3em}li{margin:.3em 0}
+.blk{position:relative;border-radius:6px}
+.editing .blk{cursor:text;transition:background .15s,box-shadow .15s}
+.editing .blk:hover{background:var(--hi);box-shadow:0 0 0 6px var(--hi)}
+.blk.changed::before{content:'';position:absolute;left:-14px;top:.4em;bottom:.4em;width:3px;border-radius:2px;background:var(--warn)}
+.ed{margin:.6em 0;border:2px solid var(--pru);border-radius:8px;overflow:hidden;background:var(--bg)}
+.ed textarea{all:unset;display:block;box-sizing:border-box;width:100%;min-height:80px;padding:12px 14px;font:14.5px/1.6 'JetBrains Mono',ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ed .row{display:flex;gap:8px;justify-content:flex-end;align-items:center;padding:8px 10px;border-top:1px solid var(--rule);background:var(--panel);font:13px Inter,sans-serif;color:var(--soft)}
+.ed .row span{margin-right:auto}
+.add{display:none}
+.editing .add{display:block;all:unset;cursor:pointer;display:block;text-align:center;font:13px Inter,sans-serif;color:var(--soft);border:1px dashed var(--rule);border-radius:6px;padding:2px;margin:.1em 0;opacity:0;transition:opacity .15s}
+.editing .add:hover,.editing .add:focus-visible{opacity:1}
+@media(max-width:600px){body{font-size:17px}.bar b{width:100%}}
+
+article>h1:first-child{margin-top:0}article>h1+h2{font-weight:400;font-size:22px;color:var(--soft);margin-top:0;letter-spacing:0}
+.nc{border:1px solid var(--rule);border-left:4px solid var(--pru);border-radius:6px;padding:10px 14px;font:15px/1.45 Inter,system-ui,sans-serif;margin-top:2.5em}
+nav{max-width:720px;margin:0 auto;padding:22px 20px 0;font:14px Inter,sans-serif;display:flex;gap:18px;flex-wrap:wrap}
+.tw{overflow-x:auto}</style></head><body><nav><a href="/">nocap.page</a><a href="/paper/">Paper</a><a href="/paper/toolkit/">Toolkit</a><a href="/paper/evidence/">Evidence</a></nav>
+<article><h1>NO-CAP: Reducing Claim Debt</h1>
+<h2>A voluntary framework for accountability in public reasoning</h2>
+<p>NO-CAP (Networked Open Claims Accountability Protocol)<br />
+Sam Patterson · Updated December 21, 2026</p>
+<p>This is a proposed framework and a working proof of concept. The <a href="https://nocap.page/paper/toolkit/">practical toolkit</a> and <a href="https://nocap.page/paper/evidence/">evidence appendix</a> accompany this report, and the proof of concept is live at <a href="https://nocap.page">nocap.page</a>.</p>
+<h2>Summary</h2>
+<p>This report describes a framework to assist the creators of public policy proposals in making falsifiable claims, and in automating the re-visitation of those claims to increase accountability and epistemic standards.</p>
+<p>New technologies dramatically lower the cost of making (and spreading) claims about the future. Most of the human attention around those claims is expended up front, in discussion, sharing, or response, but as the claims grow, less attention is given to following up and verification when the data later exists. It's comparatively easy to extrapolate trends, build an argument on them, then move on before the evidence arrives.</p>
+<p>When such attention is given, even a careful reader can struggle to understand exactly what the claim meant, what evidence would count for or against the claim, when to examine it, and who else has reviewed the evidence. The more ambiguity, the more attention needed, and the less useful the claim, leading to many claims being made and never revisited. This report calls that unresolved obligation <strong>claim debt</strong>.</p>
+<p>With the competent AI models now available, anyone can gather data, run an analysis and publish a confident conclusion over a weekend. This is exciting to witness, but will almost certainly mean that human attention is simply too scarce to ever address the growing mountain of claim debt.</p>
+<p>This proposal recognizes that not all claims about public policy are made in good faith. No technological proposal will ever stop motivated reasoning or change the underlying incentives which lead to bad faith arguments. We make no attempts to rely on AI to "fact-check" our way towards a mutually-agreed upon state of the world.</p>
+<p>Instead, we can only focus on what we can control: ourselves. We should do our best to not add claims about the future without giving the future a low-cost way to assess those claims. This means falsifiable predictions with as much specificity as is possible, the data which will be necessary to check the claim, and a time when the prediction should be checked.</p>
+<p>NO-CAP is a protocol which helps make this process comparatively easy. It gives instructions to the AI agents of the researcher's choice, uses a custom skill to work alongside the researcher to craft their predictions, then helps them to make an entry into a public claim registry when their work is published. The protocol also includes guidelines for how AI agents can fairly check entries in the registry once their review period arrives.</p>
+<h2>1. An example: checking three years of economic commentary</h2>
+<p>How often does public policy commentary include claims that can actually be checked? We chose US economic commentary from 2020 to 2022 as a test. This is before LLMs were in wide use, recent enough that the pieces are still online, and far enough in the past that we have good data about the outcomes.</p>
+<h3>How the study worked</h3>
+<p>We took three pieces a year from six sources: Brookings, PIIE, EPI, AEI, Mercatus, and a pool of independent writers (Slate Star Codex and Astral Codex Ten, Noahpinion, Slow Boring). This resulted in 54 documents. To avoid cherry-picking, the pieces were ranked by a hash of their web address and taken in that order. We never went looking for easy-to-score forecasts, and a piece with no claims still counted. Eighteen documents were used to develop the method and the other 36 were held back as the test. Mercatus funded this project and is also one of the sources, so it went through exactly the same rules as everyone else. The rules were written down and frozen before the run.</p>
+<p>Two AI models did the reading, each on its own: OpenAI's GPT-6 Astra and Google's Gemini 4 Neon. Each model pulled out every claim it could find, wrote down exactly what the claim would mean if you tried to check it (which measure, where, over what period), and compared that with a single frozen snapshot of official data. Then each model reviewed the other's judgments without knowing whose they were. Where they disagreed, the more cautious reading stood.</p>
+<p>Finally, all 23 disagreements, plus a random fifth of the 677 agreements, were checked against the original text and the data. That last step was done by Claude, acting as the project's research assistant.</p>
+<h3>What we found</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documents sampled</td>
+<td style="text-align: right;">54</td>
+</tr>
+<tr>
+<td>Documents with at least one candidate claim</td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr>
+<td>Candidate claims extracted</td>
+<td style="text-align: right;">700</td>
+</tr>
+<tr>
+<td>Classified as causal assertions</td>
+<td style="text-align: right;">517</td>
+</tr>
+<tr>
+<td>Classified as forecasts</td>
+<td style="text-align: right;">165</td>
+</tr>
+<tr>
+<td>Forecasts stating both a measure and a time frame</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr>
+<td>Claims that could be compared with outcomes</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td>of which consistent / inconsistent / mixed</td>
+<td style="text-align: right;">16 / 8 / 7</td>
+</tr>
+<tr>
+<td>Claims scored numerically</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Documents with at least one comparable claim</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table></div>
+<p>Of 700 claims, 31 could be compared with what actually happened, and not one could be given a numerical score. Three things stood out.</p>
+<p><strong>Most published claims can't be checked after the fact.</strong> Three-quarters of the claims were causal: why something happened, or what a policy would do. Of the 165 forecasts, 94 were hedged ("may", "might", "could"), and only 17 said both what would be measured and by when. Only six claims were rated ready for a numerical check by either model, each time by Gemini alone, and the rules required both to agree. The 31 comparable claims came from just 16 of the 54 documents, and four of them were other people's forecasts (the Fed, FOMC members, unnamed forecasters) that the authors were reporting.</p>
+<p>The authors weren't being evasive. Their claims were written to persuade readers at the time, not to be checked later. And the cautious rules make these counts a floor. A bolder analyst could have scored more claims by picking an inflation index, a window or a threshold. That is the problem: those choices would be the analyst's, and the result would partly measure the analyst. The information needed to check a claim fairly is usually missing from the text, and the person best placed to supply it is the author, at the time of writing.</p>
+<p><strong>Reading a claim fairly is harder than finding the outcome.</strong> Of the 700 claims, 349 were found by only one model (289 by Astra, 60 by Neon). And the models could agree and still be wrong. A March 2020 Mercatus interview gave a forecast of "minus 0.9% for Q2 US GDP"; the actual figure was −28.0% at an annualized rate. Both models called the forecast "directionally consistent" because the signs matched. The adjudication reversed that: a forecast of a mild contraction isn't borne out by a catastrophic one.</p>
+<p><strong>Two models make useful reviewers, not a certificate.</strong> In 22 of the 23 disagreements, the cross-review objection was upheld in whole or in part. In the random audit of 136 agreements every decision held, but 12 records carried smaller flags: a hedged recession forecast left unscored that could have been compared, four records frozen at the wrong readiness level, and one projection counted twice through an author's paraphrase. None changed an outcome. More detail is in the <a href="https://nocap.page/paper/evidence/">evidence appendix</a>.</p>
+<h3>What this doesn't show</h3>
+<p>The study covers one topic, one period and one country. The text versions vary: 17 documents use a copy captured within 30 days of publication, 13 a later capture and 24 only the current page, so only the first group supports claims about exact original wording. The study says nothing about which institution or writer is more accurate, and the counts are too small for that comparison anyway.</p>
+<h2>2. Why now</h2>
+<p>For most of the last century, producing serious analysis took training, institutional support and time. Those requirements filtered who contributed, and institutions supplied some of the quality control: editors, peer reviewers, house reputations. AI changes the cost side. A person without a research post can now assemble a dataset, fit a model, read a literature and write it up quickly. Some of that work will be excellent and some will be confident and wrong, and readers (even the authors) often cannot tell which is which at the time.</p>
+<p>Credentials and institutional affiliation are likely to carry less of the load as more good work comes from outside institutions. Something has to take up part of that load. One candidate is a habit anyone can practise regardless of affiliation: say in advance what you expect to happen, when, and how anyone could tell, and leave that statement where it can be checked. A falsifiable prediction with a check date is a cheap, portable signal that the author is reasoning about the world rather than only arguing.</p>
+<p>This also helps authors themselves. Writing a prediction precisely enough to be checked forces a clarity that ordinary prose lets you skip. An author who must name the measure, the threshold and the date discovers quickly whether they believe their own argument. When the date passes, the result is feedback that no comment section provides. NO-CAP treats this as a personal discipline first and a public record second.</p>
+<p>AI cuts both ways here. It makes careless analysis easier to produce, and it also makes careful bookkeeping cheap. Drafting precise predictions from a piece, and later checking them against official data, are tasks current models handle reasonably well with a person in the loop.</p>
+<p>I expect the share of published articles by self-described independent researchers to at least double between 2026 and 2028 (80% confidence).</p>
+<h2>3. What accountability should mean</h2>
+<p>Accuracy, clarity and follow-through are separate virtues. A vague statement can turn out directionally right without its author ever having risked being wrong. A precise forecast can fail while its author responds candidly and improves the argument. A useful accountability system preserves these distinctions instead of collapsing them into a reputation score.</p>
+<p>NO-CAP is deliberately narrow. It does not ask writers to change how they argue, and it does not grade them. It adds one thing on top of existing work: falsifiable predictions with check dates. Not every sentence deserves a record. Jokes, exploratory possibilities, value judgments and incidental observations should not be forced into prediction format because software can extract them. An author chooses which predictions to file, and a piece with nothing checkable in it is simply a piece with nothing to file.</p>
+<p>Participation is voluntary. A reader can see what an author committed to, when, and what happened when it was checked. Over time an author builds a visible record of putting their reasoning up for checking. That record is about practice, not a tally of hits.</p>
+<p>Resolution also needs care. Some predictions admit a numerical comparison. Others can only be compared qualitatively, and some never resolve because the evidence never arrives. A responsible record can end with a carefully explained limitation.</p>
+<h2>4. Existing practices to build on</h2>
+<p>The idea is old. David Brin proposed a predictions registry to make public forecasting commitments visible and answerable to later events. Maciej Cegłowski's 2009 Wrong Tomorrow offered a concrete tracker for public predictions. The tracker didn't last, which makes sustained maintenance a design requirement. (<a href="https://www.davidbrin.com/nonfiction/predictionsregistry.html">Brin</a>; <a href="https://idlewords.com/2009/04/wrong_tomorrow.htm">Wrong Tomorrow launch</a>)</p>
+<p>Some writers already complete the loop. Scott Alexander published probabilistic predictions for 2022 and returned in January 2023 with a results post, including his own performance and methodological qualifications. Matthew Yglesias's December 2022 retrospective revisited earlier expectations and acknowledged overconfidence. These are positive examples of follow-through. (<a href="https://www.astralcodexten.com/p/predictions-for-2022-contest">Alexander's predictions</a>, <a href="https://www.astralcodexten.com/p/who-predicted-2022">results</a>; <a href="https://www.slowboring.com/p/a-look-back-at-my-predictions-for">Yglesias's retrospective</a>)</p>
+<p>Research practice offers more structured precedents. Preregistration separates plans made before results from interpretations developed afterward. Registered Reports move the publication decision before results are known. The Social Science Prediction Platform collects forecasts of research results before they are revealed. Long Bets adds public commitment and adjudication for long-horizon predictions. The Swedish Predictions in Social Sciences initiative describes a framework under construction. (<a href="https://www.cos.io/initiatives/prereg">Preregistration</a>; <a href="https://www.cos.io/initiatives/registered-reports">Registered Reports</a>; <a href="https://www.bitss.org/research/forecasting/">Social Science Prediction Platform</a>; <a href="https://longbets.org/about/">Long Bets</a>; <a href="https://www.predictionsinsocialscience.org/">Swedish initiative</a>)</p>
+<p>Forecasting platforms such as Metaculus and Good Judgment Open already score forecasters well. They work on questions posed on the platform. NO-CAP starts from the author's own work: the predictions come from the argument the author is making, in the author's words, attached to the piece where readers meet them. It is a bridge between these practices and ordinary publishing, light enough that a single writer can use it without joining anything.</p>
+<h2>5. Two ways onto the ledger</h2>
+<p>The study points to two kinds of record, and NO-CAP keeps them separate.</p>
+<h3>Filed by the author</h3>
+<p>The main route is simple. An author files an entry with a handful of fields:</p>
+<pre><code class="language-json">{
+  &quot;nocap&quot;: &quot;0.1&quot;,
+  &quot;id&quot;: &quot;nc-8fbab5494ad0&quot;,
+  &quot;author&quot;: &quot;Jane Doe&quot;,
+  &quot;work&quot;: {&quot;title&quot;: &quot;Where inflation goes next&quot;, &quot;url&quot;: &quot;https://example.com/where-inflation-goes-next&quot;},
+  &quot;predictions&quot;: [
+    {&quot;prediction&quot;: &quot;US CPI-U inflation, December 2027 over December 2026, is below 3%.&quot;,
+     &quot;check_date&quot;: &quot;2028-01-15&quot;, &quot;source&quot;: &quot;BLS CPI-U, first release&quot;, &quot;confidence&quot;: 0.7}
+  ],
+  &quot;filed&quot;: &quot;2026-12-21&quot;
+}
+</code></pre>
+<p>Each prediction has four fields. The prediction is one sentence a stranger could check without asking the author anything. The check date is when the answer will be known. The source says where the answer will come from. Confidence is optional and appears only if the author gives a number. The study's hardest problems (which index, which window, which threshold, which data vintage) disappear when the author answers them before the outcome is known.</p>
+<p>The entry's ID is a short hash of the author's name and the predictions. The author places the ID in the original piece, in a small box. That shows that whoever controls the piece filed exactly these predictions, and any later change to a prediction would produce a different ID. A correction is a new entry that says what it replaces, so the original stays on the record.</p>
+<h3>Filed by someone else</h3>
+<p>Researchers, journalists and AI tools will also reconstruct claims from other people's work, as this study did. That is legitimate analysis, and it needs more structure, because every choice the analyst makes must be visible as theirs. For these records the report keeps the fuller design from the development work: three linked records and a maintenance record.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Minimum information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assertion</td>
+<td>Original wording or precise locator; author or speaker and attribution limits; publication date and its precision; source URL and version; enough context to keep qualifications.</td>
+</tr>
+<tr>
+<td>Interpretation</td>
+<td>Interpreter and date; classification (statement type, conditional structure, attribution); proposition; which of measure, scope, horizon, conditions and confidence are explicit, contextual, missing or ambiguous; assessment route; any conventions and who proposed them; claimant approval status.</td>
+</tr>
+<tr>
+<td>Assessment</td>
+<td>The interpretation version it reads; assessor and date; evidence locators and vintages; method; qualified conclusion or reason for deferral; unresolved disagreements.</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>Custodian; next review date or trigger; append-only events; links to revisions, disputes and superseding records.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A third-party record never becomes an author's commitment. Only an author-filed entry, with the proof in the original piece, shows that the author entered the process. The ledger labels the two clearly, and the <a href="https://nocap.page/paper/toolkit/">toolkit</a> gives the full template, classification rules and publication checks.</p>
+<h2>6. Worked examples</h2>
+<h3>A forecast whose result depends on the data vintage</h3>
+<p>Karen Dynan's April 2021 PIIE outlook forecast 2021 US real GDP growth above 6%. Under the project's annual-average reading, the BEA advance release reported 5.7%, below the bound. The September 2026 vintage reports 6.2%, above it. Both results are kept, and neither replaces the other. "Was the forecast right?" hides a choice about evidence unless the record says, in advance, which release counts. An author-filed entry settles this with one field: the source "BEA, first release". (<a href="https://www.bea.gov/news/2022/gross-domestic-product-fourth-quarter-and-year-2021-advance-estimate">BEA advance release</a>)</p>
+<h3>A writer who revisits forecasts, but leaves an interpretation problem</h3>
+<p>Alexander's 2022 list put 90% on "inflation for the year below five percent." The wording does not name the index or the aggregation. In the saved evidence, headline CPI annual-average inflation was 8.0%, while December-over-December core PCE inflation was 4.4%. Those are different measurements, so one says the forecast missed and the other says it held. Alexander's own results post is evidence of public follow-through, and it does not remove the original ambiguity. The nocap.page site uses this prediction as its example, filed the way NO-CAP would ask: CPI-U, December 2022 over December 2021, below 5%, checked in January 2023. Filed that way, it has one answer (6.4%, a miss) and nothing left to argue about except the reasoning.</p>
+<h3>A forecast with its own error bands</h3>
+<p>In the Mercatus interview from section 1, the speaker gave his Q2 2020 GDP forecast "with great hesitancy because big error bands around all forecasts." That hedge was honest, and a retrospective record cannot use it, because the width of the bands was never stated. A NO-CAP entry could have said "Q2 2020 real GDP growth between −5% and +2% annualized, 60% confidence." Filed that way, a reader would know at once what the outcome meant for the forecast, and the hedge would become part of the claim instead of an escape from it.</p>
+<h3>A policy mechanism that is not a forecast</h3>
+<p>Arguments about nominal-GDP targeting describe what a policy would do if adopted. Treating them as predictions about the economy erases whether the policy was adopted. Subsequent inflation or recession alone cannot settle them. These remain unscored, with a causal-evidence route. The same rule applies to conditional claims from every institution: discussing a scenario is not predicting it.</p>
+<h2>7. The proof of concept at nocap.page</h2>
+<p>The site at <a href="https://nocap.page">nocap.page</a> presents the idea and hosts the default registry. The whole system is one public repository (<a href="https://github.com/SamPatt/nocap.page">SamPatt/nocap.page</a>): the site, the registry entries, an agent skill, a small entry tool and two automated workflows. It has no server or database to run.</p>
+<p>Filing works like this:</p>
+<ol>
+<li>The author pastes one line into their AI agent: <em>Read https://nocap.page/skill/SKILL.md and follow it to help me add NO-CAP predictions to my piece: [link or file path].</em> The piece can still be a draft.</li>
+<li>The agent reads the piece and drafts one to three predictions from what it already says. The skill forbids inventing new claims, guessing confidence numbers, or filing for anyone but the author.</li>
+<li>The agent shows each draft as a short card. The author edits, drops or approves each one. Nothing proceeds without an explicit approval.</li>
+<li>The agent builds the entry and computes its ID with the entry tool, which uses only the Python standard library.</li>
+<li>The author adds the box to the piece. It comes in plain text for platforms like Substack, and in HTML and Markdown.</li>
+<li>The agent opens a pull request adding one file to the registry. Authors without GitHub's command-line tool get a link that opens GitHub's web editor with the entry ready to submit.</li>
+<li>An automated check confirms the pull request adds only an entry file, validates it, recomputes the ID, and looks for the ID on the author's page. A person reviews and merges by hand.</li>
+<li>On merge, the site republishes and the entry appears at nocap.page, linked from the box in the piece.</li>
+</ol>
+<p>Checking is the other half. On or after a check date, anyone can test a prediction against its stated source. Because the author named the measure, the threshold and the source, a check is usually a lookup and a comparison, which current models do well. The checker's AI drafts the result, and a person signs it. The proof of concept does not yet store checks. The design is a check record that references the entry ID and the prediction, states the data release used, and carries the checker's name. Two checkers who disagree both stay on the record.</p>
+<p>The proof of concept is intentionally minimal. It uses a GitHub account as the author's account, relies on manual review, and verifies identity only as far as control of the page where the piece appears. Those are reasonable limits for a demonstration, and each is discussed below.</p>
+<h2>8. A network of registries</h2>
+<p>nocap.page is one registry, not the registry. The "Networked" and "Open" in the name are concrete design commitments:</p>
+<ul>
+<li><strong>Anyone can host a registry.</strong> The registry is a folder of small JSON files with a documented format. Copying the repository gives anyone a working registry and site: a university department, a newsletter collective, a journal, or a single writer.</li>
+<li><strong>Entries are portable.</strong> An entry's ID depends only on the author and the predictions, not on where it is stored. The same entry can sit in several registries, and anyone can confirm it is the same by recomputing the ID. The proof lives in the author's piece, so no registry has to be trusted to vouch for it.</li>
+<li><strong>Checking is separate from hosting.</strong> A checker does not need permission from a registry. Anyone can read entries from any registry, check them, and publish check records that point to the entry ID. A registry can display checks from several sources, including ones it disagrees with.</li>
+<li><strong>Discovery can be shared without being centralized.</strong> A simple public list of registry addresses would let tools gather entries across registries, in the way feed readers gather blogs. No list would be authoritative, and several could exist.</li>
+</ul>
+<p>Some problems grow with the network. Spam and impersonation are limited by the proof requirement, but a registry still needs its own review policy. Registries can disappear, so dated releases should be archived somewhere durable with versioned identifiers. Different registries may adopt different rules for what counts as a valid check. The format should allow that variety while keeping the minimum fields identical, so an entry and its checks remain readable everywhere. None of this requires a central authority, and the governance that remains can stay small: shared format versions, published review policies, and links instead of verdicts.</p>
+<h2>9. AI in the loop, with decision rights</h2>
+<p>AI does most of the labour in NO-CAP and holds none of the authority. In the author workflow the agent drafts and the author approves. In checking, the AI compares and a person signs. In retrospective research, models draft independently, criticize each other, and an attributable reviewer decides. The study shows why each boundary matters: models found claims the other missed, caught real errors in each other's work, and also agreed on a wrong reading.</p>
+<h2>10. Benefits and risks</h2>
+<p>For an author, the benefit is a discipline and a record. Writing a checkable prediction clarifies the argument. A visible history of filed predictions shows readers that the author puts reasoning where it can be tested, whatever the outcomes. For readers, the benefit is memory: they can find what an author committed to and what happened, without reconstructing it from archives.</p>
+<p>The first risk is false precision. Some important reasoning is hard to compress into a dated prediction, and a ledger could make that reasoning look less serious. NO-CAP asks for predictions only where the argument already makes them, and an entry is a supplement to the work, not a summary of it.</p>
+<p>The second risk is selective filing. An author may file only the safest predictions. The ledger cannot prevent this, and it should not pretend to. What it can do is make filing visible and keep every filed entry, including corrections and misses, so a reader can judge the pattern.</p>
+<p>The third risk is retrospective authority. Third-party records can be written to make opponents look bad, by choosing the measure or window after the fact. The labelling of third-party records, the visible ownership of every convention, and the ability to publish competing checks expose these choices. They do not remove motivated reasoning.</p>
+<p>The fourth risk is that the system itself could create claim debt. Every registry needs someone to review entries and keep the site running. A registry that stops should publish its last state and say so, rather than appearing current.</p>
+<h2>11. Next steps</h2>
+<p>The proof of concept exists, so the next test is use. A small trial would invite a group of writers, both institutional researchers and independent writers using AI for research, to file entries for their real work over a few months. The useful measures are simple: how many pieces produced a fileable prediction, how often authors changed the agent's drafts and why, how long filing took, whether the proof boxes stayed in place, and whether the entries were checkable without asking the author anything. When the first check dates arrive, the trial can test checking: whether two independent checkers, using different AI models, reach the same result from the same entry.</p>
+<p>The prompting for the skill will almost certainly need iteration. Fortunately, this can be done locally by each researcher according to their own preferences.</p>
+<p>On the research side, the retrospective study could be extended to other domains and periods, and an independent person should review a held-out sample of the adjudications. Neither is needed to start using the standard.</p>
+<h2>Conclusion</h2>
+<p>AI is widening who can contribute to research, and that is worth welcoming. It also means more confident claims from more sources, with fewer of the institutional filters that once sorted them. NO-CAP offers a habit anyone can adopt: state what you expect, when you expect it, and how anyone could tell, then leave it where it can be checked. The study shows how much is lost when that is not done at the time. The proof of concept shows it can be quick. Whether people find it worth doing is the question a trial can now answer.</p>
+<h2>Disclosure and review materials</h2>
+<p>This work is supported by a grant from the Mercatus Center's Resilient Societies program. Mercatus is included in the retrospective sample under the same rules as other institutions. AI assisted the research, the study pipeline, the adjudication, the proof of concept and the drafting. The study's adjudications were made by an AI assistant; they are not independent human ground truth. All model inputs, outputs and decisions are retained.</p>
+<p>The <a href="https://nocap.page/paper/toolkit/">toolkit</a> shows authors how to file predictions, how to check them and how to host a registry. The <a href="https://nocap.page/paper/evidence/">evidence appendix</a> gives the study's methods, full results and limits.</p>
+<p class="nc"><strong>NO-CAP</strong> · This piece makes 1 falsifiable prediction, filed to be checked. <a href="https://nocap.page/#nc-29b6920dd322">See the entry</a> <code>nc-29b6920dd322</code></p></article></body></html>
