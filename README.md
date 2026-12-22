@@ -41,3 +41,7 @@ Entries are not edited after merging. A correction is a new entry that says what
 ## Checking
 
 On or after a prediction's check date, anyone can check it against its stated source. Checks are not stored here yet.
+
+## License
+
+[MIT](LICENSE)
