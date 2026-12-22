@@ -34,7 +34,7 @@ Each prediction has four fields, and `confidence` is optional. The `id` is the f
 
 ## Review
 
-A pull request may only add `entries/nc-<id>.json`. The automated check validates the file, recomputes the id and looks for it on the author's page. A person then reads the entry and merges it by hand. Once merged, the site republishes and the entry appears at `https://nocap.page/#<id>`.
+A pull request may only add `entries/nc-<id>.json`. The automated check validates the file, recomputes the id and looks for it on the author's page. A person then reads the entry and merges it by hand. Once merged, the site republishes and the entry appears at `https://nocap.page/registry/#<id>`.
 
 Entries are not edited after merging. A correction is a new entry that says what it replaces.
 

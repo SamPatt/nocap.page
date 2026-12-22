@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NO-CAP registry</title>
+<meta name="description" content="Falsifiable predictions filed by their authors, each with a date to check it and a source for the answer.">
+<meta property="og:title" content="NO-CAP registry">
+<meta property="og:description" content="Falsifiable predictions filed by their authors, each with a date to check it and a source for the answer.">
+<meta property="og:url" content="https://nocap.page/registry/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NO-CAP">
+<meta property="og:image" content="https://nocap.page/og/registry.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NO-CAP registry">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nocap.page/registry/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1116'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='%236fb0ee' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script defer src="https://ruddy-mule.pikapod.net/script.js" data-website-id="a36fb403-b3a4-4f5b-8715-b633797246c7" data-domains="nocap.page"></script>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--soft:light-dark(#4b5260,#a9b0bd);--rule:light-dark(#d9dde3,#2a303a);--panel:light-dark(#f3f6f9,#161b22);--pru:light-dark(#0b4f8a,#6fa8dc);--amb:light-dark(#985800,#e3b55b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:0 20px}
+nav{display:flex;gap:18px;flex-wrap:wrap;padding-top:22px;font-size:14px}
+a{color:var(--pru)}a:focus-visible,button:focus-visible{outline:3px solid var(--pru);outline-offset:2px}
+h1{font:600 clamp(36px,6vw,54px)/1.1 Literata,Georgia,serif;letter-spacing:-.02em;margin:48px 0 0}
+.sub{color:var(--soft);font-size:18px;margin:10px 0 0;max-width:60ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:28px 0 14px}
+.bar input{flex:1 1 260px;font:15px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:11px 14px}
+.bar input:focus{outline:3px solid color-mix(in srgb,var(--pru) 35%,transparent);border-color:var(--pru)}
+#n,.none,.meta{color:var(--soft);font-size:14px}
+.e{border:1px solid var(--rule);border-radius:10px;margin-bottom:16px;overflow:hidden;scroll-margin-top:24px}
+.e.hit{border-color:var(--pru);box-shadow:0 0 0 3px color-mix(in srgb,var(--pru) 25%,transparent)}
+.hd{background:var(--panel);border-bottom:1px solid var(--rule);padding:16px 20px}
+.hd h2{font:600 20px/1.25 Literata,Georgia,serif;margin:0}
+.hd p{margin:4px 0 0}
+.p{padding:16px 20px;border-bottom:1px solid var(--rule)}
+.p>p{font:18px/1.5 Literata,Georgia,serif;margin:0 0 10px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 16px;margin:0;font-size:14.5px}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}.due{color:var(--amb);font-weight:600}
+.ft{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:11px 20px;font-size:14px}
+.ft code{font:13px 'JetBrains Mono',monospace;color:var(--soft);margin-right:auto}
+.ft button{all:unset;cursor:pointer;color:var(--pru);text-decoration:underline}
+footer{color:var(--soft);font-size:14px;margin:32px 0 60px}
+</style>
+</head>
+<body><div class="w">
+<nav><a href="/">nocap.page</a><a href="/registry/" aria-current="page">Registry</a><a href="/paper/">Paper</a><a href="/paper/toolkit/">Toolkit</a></nav>
+<main>
+<h1>NO-CAP registry</h1>
+<p class="sub">Falsifiable predictions, filed by the people who made them. Each has a date to check it and a source for the answer.</p>
+<div class="bar"><input id="q" type="search" placeholder="Search authors, titles, predictions" aria-label="Search the registry"><span id="n" role="status"></span></div>
+<div id="l"><p class="none">Loading…</p></div>
+<noscript><p>This page needs JavaScript. The entries are also <a href="https://github.com/SamPatt/nocap.page/tree/main/entries">on GitHub</a>.</p></noscript>
+</main>
+<footer><a href="/#add">Add predictions to your own work</a></footer>
+</div>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'});
+const today = new Date().toISOString().slice(0, 10), many = (n, one, more) => `${n} ${n === 1 ? one : more}`;
+let E = [];
+const card = e => `<article class="e" id="${esc(e.id)}"><div class="hd"><h2><a href="${esc(e.work.url)}">${esc(e.work.title)}</a></h2><p class="meta">${esc(e.author)} · filed ${fmt(e.filed)}</p></div>
+${e.predictions.map(p => `<div class="p"><p>${esc(p.prediction)}</p><dl><dt>Check date</dt><dd>${fmt(p.check_date)}${p.check_date <= today ? ' <span class="due">Ready to check</span>' : ''}</dd><dt>Source</dt><dd>${esc(p.source)}</dd>${p.confidence ? `<dt>Confidence</dt><dd>${Math.round(p.confidence * 100)}%</dd>` : ''}</dl></div>`).join('')}
+<div class="ft"><code>${esc(e.id)}</code><button data-id="${esc(e.id)}">Copy link</button><a href="/entries/${esc(e.id)}.json">Raw record</a></div></article>`;
+const show = () => {
+  const q = $('q').value.trim().toLowerCase();
+  const m = E.filter(e => !q || [e.id, e.author, e.work.title, ...e.predictions.flatMap(p => [p.prediction, p.source])].join(' ').toLowerCase().includes(q));
+  $('n').textContent = `${many(m.length, 'entry', 'entries')}, ${many(m.reduce((s, e) => s + e.predictions.length, 0), 'prediction', 'predictions')}`;
+  $('l').innerHTML = m.length ? m.map(card).join('') : `<p class="none">${E.length ? 'No entries match.' : 'No entries yet.'}</p>`;
+};
+// nocap.page/registry/#nc-… opens on that entry
+const go = () => {
+  const h = location.hash.slice(1); document.querySelectorAll('.hit').forEach(x => x.classList.remove('hit'));
+  if (!h.startsWith('nc-')) return;
+  if ($('q').value) { $('q').value = ''; show(); }
+  const el = $(h);
+  if (el) { el.classList.add('hit'); el.scrollIntoView({block: 'start'}); } else $('n').textContent = `No entry with the ID ${h}`;
+};
+$('q').addEventListener('input', show);
+addEventListener('hashchange', go);
+$('l').addEventListener('click', ev => { const b = ev.target.closest('button[data-id]'); if (!b) return;
+  navigator.clipboard.writeText(`https://nocap.page/registry/#${b.dataset.id}`).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 1500); }, () => { location.hash = b.dataset.id; }); });
+fetch('/entries/index.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).then(es => { E = es.slice().reverse(); show(); go(); })
+  .catch(() => { $('l').innerHTML = '<p class="none">The entries could not be loaded. They are also <a href="https://github.com/SamPatt/nocap.page/tree/main/entries">on GitHub</a>.</p>'; });
+}
+</script>
+</body></html>

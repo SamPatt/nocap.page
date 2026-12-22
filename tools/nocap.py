@@ -49,7 +49,7 @@ def problems(e):
 
 
 def box(e):
-    n = len(e['predictions']); link = f"{SITE}/#{e['id']}"
+    n = len(e['predictions']); link = f"{SITE}/registry/#{e['id']}"
     noun = 'prediction' if n == 1 else 'predictions'
     text = f"NO-CAP: this piece makes {n} falsifiable {noun}, filed to be checked. {link} ({e['id']})"
     html = (f'<p style="border:1px solid #c9d2dd;border-left:4px solid #0b5cad;border-radius:6px;padding:10px 14px;font:15px/1.45 system-ui,sans-serif">'

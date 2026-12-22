@@ -5,7 +5,7 @@ description: Help an author add NO-CAP falsifiable predictions to a piece of the
 
 # NO-CAP: file falsifiable predictions for a piece of writing
 
-NO-CAP is a voluntary standard. An author adds a few falsifiable predictions, each with a date to check it, to work they have already published or are about to publish. The predictions go on a public ledger at https://nocap.page, where anyone can check them when the date arrives. A miss is as much good practice as a hit. The point is that the reasoning can be checked.
+NO-CAP is a voluntary standard. An author adds a few falsifiable predictions, each with a date to check it, to work they have already published or are about to publish. The predictions go in a public registry at https://nocap.page/registry/, where anyone can check them when the date arrives. A miss is as much good practice as a hit. The point is that the reasoning can be checked.
 
 You are helping **the author**. They own every word that gets filed. Your job is to draft, ask, and do the paperwork.
 
@@ -97,4 +97,4 @@ Without `gh`: have the author open
 and paste the JSON. GitHub will offer to open a pull request for them.
 
 ### 7. Tell the author what happens next
-A person reviews each new entry. Once it is merged, it appears at `https://nocap.page/#<id>`. On each check date, anyone (or anyone's AI) can check the prediction against its source. Held or missed, it stays on the record.
+A person reviews each new entry. Once it is merged, it appears at `https://nocap.page/registry/#<id>`. On each check date, anyone (or anyone's AI) can check the prediction against its source. Held or missed, it stays on the record.

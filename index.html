@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NO-CAP: Reducing Claim Debt</title>
 <meta name="description" content="NO-CAP is an open, voluntary standard: add falsifiable predictions with check dates to your own work, so anyone can check them later.">
+<script>// links to a filed entry (/#nc-…) open it on the registry page
+if (/^#nc-[0-9a-f]{12}$/.test(location.hash)) location.replace('/registry/' + location.hash);</script>
 <meta property="og:title" content="NO-CAP: Reducing Claim Debt">
 <meta property="og:description" content="Add falsifiable predictions with check dates to your own work, so anyone can check them later.">
 <meta property="og:url" content="https://nocap.page/">
@@ -101,7 +103,6 @@ pre.js{overflow:auto;background:var(--panel);padding:14px 16px;border-radius:8px
 .fe h3{font-size:22px;margin-bottom:10px}
 .fe-l{display:grid;gap:10px}
 .fe-e{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;scroll-margin-top:20px}
-.fe-e.hit{border-color:var(--pru);box-shadow:0 0 0 3px color-mix(in srgb,var(--pru) 25%,transparent)}
 .fe-e .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
 .fe-e .h b{font-size:16px}
 .fe-e .h span{font:12.5px 'JetBrains Mono',monospace;color:var(--soft)}
@@ -308,7 +309,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
   <div class="ex-title" id="ex-t1"><h2>What if NO-CAP had been in use?</h2></div>
   <div class="ex-title" id="ex-t2" style="opacity:0"><p><span>An example</span>Public commentary on COVID-era inflation and the recovery, 2020–2022</p></div>
   <p class="cd-cap" id="ex-cap" aria-live="polite"></p>
-  <div class="ex-lw" id="ex-lw"><div class="ex-led" id="ex-led"><h5>Public ledger</h5><div class="sub">NO-CAP registry · falsifiable predictions on file</div></div><div class="ex-ros" id="ex-ros"></div></div>
+  <div class="ex-lw" id="ex-lw"><div class="ex-led" id="ex-led"><h5>Public registry</h5><div class="sub">NO-CAP · falsifiable predictions on file</div></div><div class="ex-ros" id="ex-ros"></div></div>
   <div class="ex-card" id="ex-card"></div>
  </div>
 </section>
@@ -321,7 +322,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
   </div>
   <div class="blk tr-term" id="tr-no"><div class="k">Networked · Open</div>
    <h3>No single company, organization or AI model runs it.</h3>
-   <p>Anyone can follow the protocol to put their own claims on a ledger. Anyone can use their own AI to check anyone else’s.</p>
+   <p>Anyone can follow the protocol to put their own claims in a registry. Anyone can use their own AI to check anyone else’s.</p>
    <div class="vis"><svg class="tr-net" id="tr-net" viewBox="0 0 560 230" aria-hidden="true"></svg></div></div>
   <div class="blk tr-term" id="tr-c"><div class="k">Claims</div>
    <h3>It starts with the person making the claim.</h3>
@@ -342,7 +343,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
 }</div></div></div>
   <div class="blk tr-term" id="tr-a"><div class="k">Accountability</div>
    <h3>What builds up is a track record, not a verdict.</h3>
-   <p>Held or missed, every checked prediction stays on the ledger. Over time the record shows how someone reasons, not just one call they got right or wrong.</p>
+   <p>Held or missed, every checked prediction stays in the registry. Over time the record shows how someone reasons, not just one call they got right or wrong.</p>
    <div class="vis tr-rec"><div class="rr"><i>004</i><span>Desmond Lachman · AEI</span><u>On record</u></div><div class="rr"><i>005</i><span>Josh Bivens · EPI</span><u>On record</u></div><div class="rr"><i>006</i><span>Scott Alexander · Astral Codex Ten</span><u>On record</u></div><div class="rr"><i>007</i><span>Desmond Lachman · AEI</span><u>On record</u></div></div></div>
   <div class="blk tr-term" id="tr-p"><div class="k">Protocol</div>
    <h3>A shared format, not a platform.</h3>
@@ -361,10 +362,10 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
    <div class="cr"><span>Whose terms?</span><span>The checker’s judgment</span><span>The claim’s own stated terms</span></div>
    <div class="cr"><span>When?</span><span>After the claim spreads</span><span>On the date the claimant set</span></div>
    <div class="cr"><span>Who checks?</span><span>One organization</span><span>Anyone, with any AI, and a person who signs off</span></div>
-   <div class="cr"><span>Who keeps the record?</span><span>The organization</span><span>An open, shared ledger</span></div>
+   <div class="cr"><span>Who keeps the record?</span><span>The organization</span><span>An open, shared registry</span></div>
   </div>
   <div class="blk tr-obj" id="tr-obj"><div class="k">Common objections<span class="tr-n" id="tr-on"></span></div><p class="q" id="tr-q"></p><p class="a" id="tr-a2"></p></div>
-  <div class="blk tr-end" id="tr-end"><h2>Open to anyone.<br>Owned by no one.</h2><p>Make your own claims checkable, or check someone else’s.</p><button class="tr-cta" id="tr-cta">Browse the ledger</button></div>
+  <div class="blk tr-end" id="tr-end"><h2>Open to anyone.<br>Owned by no one.</h2><p>Make your own claims checkable, or check someone else’s.</p><a class="tr-cta" id="tr-cta" href="/registry/">Browse the registry</a></div>
  </div>
 </section>
 
@@ -381,30 +382,30 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
  <div class="ay">
   <div>
    <div class="ay-p"><small>Paste into your agent</small><code id="ay-prompt">Read https://nocap.page/skill/SKILL.md and follow it to help me add NO-CAP predictions to my piece: [link or file path]</code><button class="btn" id="ay-copy">Copy</button> <span class="rid" id="ay-copied"></span></div>
-   <ol class="ay-steps"><li>Your agent drafts one to three falsifiable predictions, each with a check date and a data source.</li><li>You edit them until they say what you mean, then approve.</li><li>You add a small box to your piece. It carries the entry’s ID, which shows the entry is really yours.</li><li>After a quick review, the entry goes on the ledger.</li></ol>
+   <ol class="ay-steps"><li>Your agent drafts one to three falsifiable predictions, each with a check date and a data source.</li><li>You edit them until they say what you mean, then approve.</li><li>You add a small box to your piece. It carries the entry’s ID, which shows the entry is really yours.</li><li>After a quick review, the entry goes in the registry.</li></ol>
   </div>
   <div class="ay-b"><small>The box, as it appears in your piece</small>
-   <p class="ay-box"><b>NO-CAP</b> · This piece makes 1 falsifiable prediction, filed to be checked. <a href="#add">See the entry</a> <code>nc-8fbab5494ad0</code></p>
-   <div class="ay-txt">Plain-text version, for any platform:<br>NO-CAP: this piece makes 1 falsifiable prediction, filed to be checked. https://nocap.page/#nc-8fbab5494ad0</div>
+   <p class="ay-box"><b>NO-CAP</b> · This piece makes 1 falsifiable prediction, filed to be checked. <a href="/registry/">See the entry</a> <code>nc-8fbab5494ad0</code></p>
+   <div class="ay-txt">Plain-text version, for any platform:<br>NO-CAP: this piece makes 1 falsifiable prediction, filed to be checked. https://nocap.page/registry/#nc-8fbab5494ad0</div>
   </div>
  </div>
- <div class="fe"><h3>Filed so far</h3><div class="fe-l" id="fe-l"><p class="fe-none">Loading…</p></div></div>
+ <div class="fe"><h3>Filed so far</h3><div class="fe-l" id="fe-l"><p class="fe-none">Loading…</p></div><p><a href="/registry/">Open the full registry →</a></p></div>
 </div></header>
 
 <section class="band" aria-labelledby="lg-h"><div class="wrap">
- <h2 id="lg-h">What a fuller ledger could look like</h2>
+ <h2 id="lg-h">What a fuller registry could look like</h2>
  <p class="sub">Nine illustrative entries built from real published statements. Open one to see its card, or the raw record a checker reads.</p>
  <div class="lg-bar">
-  <label class="lg-q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="lg-q" type="search" placeholder="Search names, venues, words" aria-label="Search the ledger"></label>
+  <label class="lg-q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="lg-q" type="search" placeholder="Search names, venues, words" aria-label="Search the example entries"></label>
  </div>
  <div class="lg-main">
-  <nav class="lg-list" id="lg-list" aria-label="Ledger entries"></nav>
+  <nav class="lg-list" id="lg-list" aria-label="Example entries"></nav>
   <article class="card" id="card" aria-live="polite"></article>
  </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
- <p>A mock-up: no institution keeps a NO-CAP ledger yet. Quoted words are real and linked; interpretations, checks and statuses are illustrative, and no claimant was asked to approve them. The framework is set out in the paper <span id="lg-paper-foot"></span>.</p>
+ <p>A mock-up: no institution keeps a NO-CAP registry yet. Quoted words are real and linked; interpretations, checks and statuses are illustrative, and no claimant was asked to approve them. The framework is set out in the paper <span id="lg-paper-foot"></span>.</p>
 </div></footer>
 
 <script>
@@ -543,11 +544,9 @@ $('ay-copy').addEventListener('click', () => navigator.clipboard.writeText($('ay
 
 // real entries from the registry (entries/index.json, rebuilt on every merge)
 fetch('entries/index.json').then(r => r.ok ? r.json() : []).catch(() => []).then(es => {
-  $('fe-l').innerHTML = es.length ? es.slice().reverse().map(e => `<div class="fe-e" id="${esc(e.id)}"><div class="h"><b>${esc(e.author)} · <a href="${esc(e.work.url)}" target="_blank" rel="noopener">${esc(e.work.title)}</a></b><span>${esc(e.id)} · filed ${esc(e.filed)}</span></div>
+  $('fe-l').innerHTML = es.length ? es.slice().reverse().map(e => `<div class="fe-e" id="${esc(e.id)}"><div class="h"><b>${esc(e.author)} · <a href="${esc(e.work.url)}" target="_blank" rel="noopener">${esc(e.work.title)}</a></b><span><a href="/registry/#${esc(e.id)}">${esc(e.id)}</a> · filed ${esc(e.filed)}</span></div>
     <ul>${e.predictions.map(p => `<li>${esc(p.prediction)}${p.confidence ? ` (${Math.round(p.confidence * 100)}%)` : ''}<br><span>Check ${esc(p.check_date)} · ${esc(p.source)}</span></li>`).join('')}</ul></div>`).join('')
     : '<p class="fe-none">No entries yet. The first one could be yours.</p>';
-  const h = location.hash.slice(1), el = h.startsWith('nc-') && document.getElementById(h);
-  if (el) { el.classList.add('hit'); requestAnimationFrame(() => el.scrollIntoView({block: 'center'})); }
 });
 }
 
@@ -1021,7 +1020,6 @@ addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => {
 const roIntro = new ResizeObserver(layout); roIntro.observe(stage);
 const toRegistry = () => { try { localStorage.setItem('nocap_intro_seen', '1'); } catch (e) {} reg.scrollIntoView({behavior: 'auto', block: 'start'}); };
 skip.addEventListener('click', toRegistry);
-window.nocapToRegistry = toRegistry;
 const skipVis = () => { skip.hidden = (document.getElementById('tr') || document.getElementById('ex') || intro).getBoundingClientRect().bottom < innerHeight * .4; };
 addEventListener('scroll', skipVis, {passive: true}); skipVis();
 document.getElementById('replay').addEventListener('click', () => { intro.scrollIntoView({behavior: 'auto'}); scrollTo(0, 0); });
@@ -1104,8 +1102,8 @@ const CAPS = [
  [CH0, CH1, 'As inflation took off, economists, writers and pundits made public claims about what would happen next.'],
  [CH1, SW0 - .1, 'With NO-CAP, a claim carries falsifiable predictions, each with a check date. Not everyone adds them.'],
  [SW0 - .1, SWEND, 'Then the dates arrive. One at a time, an AI checks each prediction against the data, and a person signs off.'],
- [SWEND, LG1, 'Held or missed, each falsifiable prediction goes into a public ledger.'],
- [LG1, NE + 1, 'The ledger shows who put their reasoning up to be checked.']];
+ [SWEND, LG1, 'Held or missed, each falsifiable prediction goes into a public registry.'],
+ [LG1, NE + 1, 'The registry shows who put their reasoning up to be checked.']];
 
 // chart
 const grad = mk('linearGradient', {id: 'ex-area', x1: 0, y1: 0, x2: 0, y2: 1}, mk('defs', {}));
@@ -1162,8 +1160,8 @@ PRED.forEach((c, k) => {
 const group = key => { const m = new Map(); CLM.forEach(c => { const k = c[key]; if (!m.has(k)) m.set(k, {name: k, n: 0}); if (!c.none) m.get(k).n++; }); return [...m.values()]; };
 const chips = (list, on) => list.filter(e => (e.n > 0) === on).map(e => on ? `<span class="xchip" data-k="${esc(e.name)}"><span class="cm" aria-hidden="true"></span>${esc(e.name)}<b>${e.n} ${e.n > 1 ? 'entries' : 'entry'}</b></span>` : `<span class="xchip ghost">${esc(e.name)}</span>`).join('');
 const PPL = group('short'), INS = group('inst');
-ros.innerHTML = `<div class="xgrp on"><h6>On the ledger</h6><p>Made a falsifiable prediction. It can be checked, and it was.</p><div class="xchips">${chips(PPL, true)}${chips(INS, true)}</div></div>
-  <div class="xgrp off"><h6>Not on the ledger</h6><p>No falsifiable prediction. Nothing to check.</p><div class="xchips">${chips(PPL, false)}${chips(INS, false)}</div></div>`;
+ros.innerHTML = `<div class="xgrp on"><h6>In the registry</h6><p>Made a falsifiable prediction. It can be checked, and it was.</p><div class="xchips">${chips(PPL, true)}${chips(INS, true)}</div></div>
+  <div class="xgrp off"><h6>Not in the registry</h6><p>No falsifiable prediction. Nothing to check.</p><div class="xchips">${chips(PPL, false)}${chips(INS, false)}</div></div>`;
 const [grpOn, grpOff] = ros.querySelectorAll('.xgrp');
 // each chip lights up with its first ledger entry
 const CHIPS = [...grpOn.querySelectorAll('.xchip')].map(el => ({el, k: PRED.findIndex(c => c.short === el.dataset.k || c.inst === el.dataset.k)}));
@@ -1334,7 +1332,7 @@ const win = (sc, a, b, f = .25) => Math.min(seg(sc, a, a + f), 1 - seg(sc, b - f
   C.forEach(([x, y], i) => { const g = mk('g', {transform: `translate(${x} ${y})`});
     mk('rect', {x: -17, y: -17, width: 34, height: 34, rx: 9, fill: COLS[i]}, g);
     mk('circle', {cx: -6, cy: -2, r: 3.4, fill: '#0e1116'}, g); mk('circle', {cx: 6, cy: -2, r: 3.4, fill: '#0e1116'}, g); });
-  mk('text', {x: 70, y: 226, 'text-anchor': 'middle'}).textContent = 'ledgers';
+  mk('text', {x: 70, y: 226, 'text-anchor': 'middle'}).textContent = 'registries';
   mk('text', {x: 480, y: 226, 'text-anchor': 'middle'}).textContent = 'checkers, any AI';
 }
 const OBJ = [
@@ -1377,7 +1375,7 @@ const draw = () => {
 let raf = 0;
 addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); }, {passive: true});
 addEventListener('resize', draw); draw();
-cta.addEventListener('click', () => window.nocapToRegistry && window.nocapToRegistry());
+cta.addEventListener('click', () => { try { localStorage.setItem('nocap_intro_seen', '1'); } catch (e) {} });
 }
 </script>
 </body>

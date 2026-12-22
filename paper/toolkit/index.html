@@ -66,13 +66,13 @@ nav{max-width:720px;margin:0 auto;padding:22px 20px 0;font:14px Inter,sans-serif
 .tw{overflow-x:auto}
 @page{size:Letter;margin:22mm 20mm 20mm;@bottom-center{content:counter(page);font:9pt Inter,sans-serif;color:#4b5260}}
 @media print{:root{color-scheme:light}body{font-size:11pt;line-height:1.5}nav{display:none}article{max-width:none;padding:0}h1{font-size:32pt}h2{font-size:17pt}h3{font-size:13pt}article>h1+h2{font-size:14pt}
-h1,h2,h3{break-after:avoid}p,li{orphans:3;widows:3}tr,pre,.nc,.tw{break-inside:avoid}.tw{overflow:visible}table{font-size:9.5pt}pre{font-size:8.5pt;white-space:pre-wrap;overflow-wrap:anywhere}}</style></head><body><nav><a href="/">nocap.page</a><a href="/paper/">Paper</a><a href="/paper/toolkit/">Toolkit</a><a href="/paper/evidence/">Evidence</a><a href="/paper/reducing-claim-debt.pdf">PDF</a></nav>
+h1,h2,h3{break-after:avoid}p,li{orphans:3;widows:3}tr,pre,.nc,.tw{break-inside:avoid}.tw{overflow:visible}table{font-size:9.5pt}pre{font-size:8.5pt;white-space:pre-wrap;overflow-wrap:anywhere}}</style></head><body><nav><a href="/">nocap.page</a><a href="/registry/">Registry</a><a href="/paper/">Paper</a><a href="/paper/toolkit/">Toolkit</a><a href="/paper/evidence/">Evidence</a><a href="/paper/reducing-claim-debt.pdf">PDF</a></nav>
 <article><h1>NO-CAP toolkit</h1>
 <p>Standard 0.1 · Draft</p>
 <p>Companion to <a href="/paper/">Reducing Claim Debt</a>. This toolkit is for people who want to use NO-CAP: authors adding predictions to their own work, people checking those predictions, and anyone hosting a registry. Everything here works with ordinary documents and a GitHub account. The reference implementation is <a href="https://nocap.page">nocap.page</a>, and its code is in the public repository <a href="https://github.com/SamPatt/nocap.page">SamPatt/nocap.page</a>.</p>
 <h2>1. What NO-CAP asks</h2>
-<p>Alongside a piece of work you have already written, state a few falsifiable predictions, each with a date to check it and a source the answer will come from. Put them on a public ledger, and put a short proof in the original piece. You do not need to change how you write or argue, and a piece with nothing checkable in it simply has nothing to file.</p>
-<p>A miss counts as good practice too. The ledger records that you put your reasoning where it can be checked.</p>
+<p>Alongside a piece of work you have already written, state a few falsifiable predictions, each with a date to check it and a source the answer will come from. Put them in a public registry, and put a short proof in the original piece. You do not need to change how you write or argue, and a piece with nothing checkable in it simply has nothing to file.</p>
+<p>A miss counts as good practice too. The registry records that you put your reasoning where it can be checked.</p>
 <h2>2. Filing your own predictions</h2>
 <h3>The quick way</h3>
 <p>Paste this into your AI agent:</p>
@@ -183,13 +183,13 @@ h1,h2,h3{break-after:avoid}p,li{orphans:3;widows:3}tr,pre,.nc,.tw{break-inside:a
 <p>The ID does not depend on the link, so you can add the box while still drafting and file once the piece is published. Don't change a prediction's wording after adding the box; that changes the ID.</p>
 <p>The <code>id</code> is <code>nc-</code> followed by the first 12 hex characters of the SHA-256 of <code>{"author": …, "predictions": […]}</code>, written as compact JSON with sorted keys. Put the box with the ID in your original piece. It shows that whoever controls the piece filed exactly these predictions, and changing any prediction changes the ID.</p>
 <p>Plain text works anywhere, including Substack, Medium and social posts:</p>
-<pre><code class="language-text">NO-CAP: this piece makes 1 falsifiable prediction, filed to be checked. https://nocap.page/#nc-8fbab5494ad0 (nc-8fbab5494ad0)
+<pre><code class="language-text">NO-CAP: this piece makes 1 falsifiable prediction, filed to be checked. https://nocap.page/registry/#nc-8fbab5494ad0 (nc-8fbab5494ad0)
 </code></pre>
 <p>HTML, for sites that accept it:</p>
-<pre><code class="language-html">&lt;p style=&quot;border:1px solid #c9d2dd;border-left:4px solid #0b5cad;border-radius:6px;padding:10px 14px;font:15px/1.45 system-ui,sans-serif&quot;&gt;&lt;b&gt;NO-CAP&lt;/b&gt; · This piece makes 1 falsifiable prediction, filed to be checked. &lt;a href=&quot;https://nocap.page/#nc-8fbab5494ad0&quot;&gt;See the entry&lt;/a&gt; &lt;code&gt;nc-8fbab5494ad0&lt;/code&gt;&lt;/p&gt;
+<pre><code class="language-html">&lt;p style=&quot;border:1px solid #c9d2dd;border-left:4px solid #0b5cad;border-radius:6px;padding:10px 14px;font:15px/1.45 system-ui,sans-serif&quot;&gt;&lt;b&gt;NO-CAP&lt;/b&gt; · This piece makes 1 falsifiable prediction, filed to be checked. &lt;a href=&quot;https://nocap.page/registry/#nc-8fbab5494ad0&quot;&gt;See the entry&lt;/a&gt; &lt;code&gt;nc-8fbab5494ad0&lt;/code&gt;&lt;/p&gt;
 </code></pre>
 <p>Markdown, for blogs and GitHub:</p>
-<pre><code class="language-markdown">**NO-CAP** · This piece makes 1 falsifiable prediction, filed to be checked. [See the entry](https://nocap.page/#nc-8fbab5494ad0) `nc-8fbab5494ad0`
+<pre><code class="language-markdown">**NO-CAP** · This piece makes 1 falsifiable prediction, filed to be checked. [See the entry](https://nocap.page/registry/#nc-8fbab5494ad0) `nc-8fbab5494ad0`
 </code></pre>
 <h3>Filing by hand</h3>
 <p>The entry tool needs only Python:</p>
