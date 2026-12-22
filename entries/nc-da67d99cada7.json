@@ -1,0 +1,24 @@
+{
+  "nocap": "0.1",
+  "id": "nc-da67d99cada7",
+  "author": "Sam Patterson",
+  "work": {
+    "title": "NO-CAP: Predictions You Can Check",
+    "url": "https://sampatt.com/blog/2026-12-21-no-cap"
+  },
+  "predictions": [
+    {
+      "prediction": "In Gallup's Q3 2027 survey of U.S. employees, at least 22% say they use AI daily in their role.",
+      "check_date": "2027-12-31",
+      "source": "Gallup, \"Artificial Intelligence\" indicator page (quarterly workforce survey)",
+      "confidence": 0.9
+    },
+    {
+      "prediction": "By December 31, 2027, the registry at nocap.page contains at least 5 entries with the author \"Sam Patterson\".",
+      "check_date": "2028-01-01",
+      "source": "https://nocap.page/registry/",
+      "confidence": 0.9
+    }
+  ],
+  "filed": "2026-12-22"
+}
