@@ -22,7 +22,7 @@ if (/^#nc-[0-9a-f]{12}$/.test(location.hash)) location.replace('/registry/' + lo
 <script defer src="https://ruddy-mule.pikapod.net/script.js" data-website-id="a36fb403-b3a4-4f5b-8715-b633797246c7" data-domains="nocap.page"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* LEDGER: the last section. First one prediction's life on a timeline (scroll-linked), then a small ledger to look through. */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--soft:light-dark(#4b5260,#a9b0bd);--rule:light-dark(#d9dde3,#2a303a);--panel:light-dark(#f3f6f9,#161b22);--pru:light-dark(#0b4f8a,#6fa8dc);--slate:light-dark(#6b7280,#8b93a1);--car:light-dark(#c1121f,#ff5a64);--hi:light-dark(#e6eff8,#18283a);--ok:light-dark(#1d7a4c,#5fc890);--amb:light-dark(#985800,#e3b55b)}
@@ -98,6 +98,11 @@ pre.js{overflow:auto;background:var(--panel);padding:14px 16px;border-radius:8px
 .ay-steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;border:2px solid var(--pru);color:var(--pru);font-weight:600;font-size:14px;display:grid;place-items:center}
 .ay-box{border:1px solid #c9d2dd;border-left:4px solid #0b5cad;border-radius:6px;padding:10px 14px;font:15px/1.45 system-ui,sans-serif;background:var(--bg);margin:0}
 .ay-box code{font-size:13px}
+.ay-live{position:relative;margin:0;padding:16px 20px 16px 54px;background:#16161d;border:1px solid rgba(232,200,114,.25);border-radius:6px;color:#9a9a9a;font:15px/1.6 Sora,Inter,sans-serif}
+.ay-live::before{content:'';position:absolute;left:19px;top:18px;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23E8C872'/%3E%3Cpath d='M8 17l5 5 11-12' stroke='%230E0E12' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.ay-live a{color:#e8c872;text-decoration:none}.ay-live a:hover{text-decoration:underline}
+.ay-live code{font-size:13px;color:#e8c872;background:#1e1e28;border-radius:4px;padding:2px 7px;white-space:nowrap}
+.ay-n{font-size:14px;color:var(--soft);margin:8px 0 20px}
 .ay-txt{font:13px/1.5 'JetBrains Mono',monospace;color:var(--soft);margin-top:10px;overflow-wrap:anywhere}
 .fe{margin-top:30px}
 .fe h3{font-size:22px;margin-bottom:10px}
@@ -384,7 +389,10 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
    <div class="ay-p"><small>Paste into your agent</small><code id="ay-prompt">Read https://nocap.page/skill/SKILL.md and follow it to help me add NO-CAP predictions to my piece: [link or file path]</code><button class="btn" id="ay-copy">Copy</button> <span class="rid" id="ay-copied"></span></div>
    <ol class="ay-steps"><li>Your agent drafts one to three falsifiable predictions, each with a check date and a data source.</li><li>You edit them until they say what you mean, then approve.</li><li>You add a small box to your piece. It carries the entry’s ID, which shows the entry is really yours.</li><li>After a quick review, the entry goes in the registry.</li></ol>
   </div>
-  <div class="ay-b"><small>The box, as it appears in your piece</small>
+  <div class="ay-b"><small>The box, on a real post</small>
+   <p class="ay-live"><b>NO-CAP</b> · This piece makes 2 falsifiable predictions, filed to be checked. <a href="/registry/#nc-da67d99cada7">See the entry</a> <code>nc-da67d99cada7</code></p>
+   <p class="ay-n">From <a href="https://sampatt.com/blog/2026-12-21-no-cap">a post on sampatt.com</a>, styled to match the site.</p>
+   <small>The default style</small>
    <p class="ay-box"><b>NO-CAP</b> · This piece makes 1 falsifiable prediction, filed to be checked. <a href="/registry/">See the entry</a> <code>nc-8fbab5494ad0</code></p>
    <div class="ay-txt">Plain-text version, for any platform:<br>NO-CAP: this piece makes 1 falsifiable prediction, filed to be checked. https://nocap.page/registry/#nc-8fbab5494ad0</div>
   </div>
